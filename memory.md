@@ -1,5 +1,12 @@
 # 项目经验与工作记录
 
+## 2026-10-14 日更权限补救与官方更新
+
+- 用户要求处理每日汇总中的四项阻塞。普通 pull 复现 FETCH_HEAD Operation not permitted；对同一条 git pull --ff-only origin main 授权重试成功，远端已最新。该错误属于沙箱写权限问题，不能因旧会话 Never 策略而在支持授权的新会话继续跳过。
+- 检查官方 Community、FAQ、Terms、Support、Download、Reviews、Pioneers 和最新开发公告。补入 2026-10-07 Fortitude / 1.43.1（账号等级 5+、Halloween、Dire Wolves、商店和修复）以及 2026-09-17 Open Range / 1.41.2 的已验证变化。
+- 更新 updates、Getting Started、Greenbacks、Nellie 与 sitemap；保留真实金钱资格边界，不推断收益、确切活动结束日期或未公布数值。官方资料来源在更新页逐项链接。
+- 验证：34 HTML、32 可索引页、32 sitemap URL、0 errors / 0 warnings；Node 语法、xmllint 与 git diff --check 通过。
+
 ## 2026-08-26 初始调研
 
 - 官方站点统一使用 `Fatal Frontier 1869`，设定为 1869-1870 年阿拉斯加；“1898”目前没有对应官方结果，后续页面命名不能直接使用 1898。

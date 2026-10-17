@@ -168,3 +168,47 @@ if (navToggle && siteNav) {
 enhanceIllustrations();
 window.addEventListener('popstate', () => loadWikiView(window.location.href, false));
 document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = new Date().getFullYear(); });
+
+const trackWikiEvent = (name, params = {}) => {
+  if (typeof window.gtag !== 'function') return;
+  window.gtag('event', name, {
+    page_path: window.location.pathname,
+    page_title: document.title,
+    ...params
+  });
+};
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  const target = new URL(link.href, window.location.href);
+  const label = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  const destination = `${target.pathname}${target.search}${target.hash}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+  if (target.origin === window.location.origin) {
+    if (destination !== current) {
+      trackWikiEvent('internal_article_click', {
+        link_text: label,
+        link_url: destination
+      });
+    }
+    return;
+  }
+
+  let eventName = 'outbound_link_click';
+  if (target.hostname === 'www.fatalfrontier.com' && target.pathname === '/lpdownload') {
+    eventName = 'official_download_click';
+  } else if (target.hostname === 'www.fatalfrontier.com' && target.pathname === '/support') {
+    eventName = 'official_support_click';
+  } else if (target.hostname === 'discord.gg') {
+    eventName = 'official_discord_click';
+  } else if (target.hostname === 'github.com' && target.pathname.startsWith('/zhaobingkun/fatalfrontier1869/issues')) {
+    eventName = 'contact_issue_click';
+  }
+  trackWikiEvent(eventName, {
+    link_text: label,
+    link_url: target.href,
+    link_domain: target.hostname
+  });
+});

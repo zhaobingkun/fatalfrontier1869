@@ -309,3 +309,11 @@
 - 新增 `/contact.html`，通过公开 GitHub Issues 接收纠错、坏链、来源与署名问题；页面明确禁止提交密码、支付记录、余额或身份文件，并把账号/付款问题路由到官方 Support。Contact 设置 `noindex,follow`、不进 sitemap；About、Privacy 和动态左侧菜单均提供联系入口。
 - 当前全站为 34 个 HTML，其中 32 个可索引内容页、Contact 与 404 两个预期 noindex 页；sitemap 32 条。`scripts/audit_site.py` 明确允许这两个 noindex 页面，最终静态审计 0 errors / 0 warnings，Node、sitemap XML、Vercel JSON 与 diff whitespace 均通过，本地 sitemap 32/32 URL 返回 200。
 - 申请 AdSense 时仍应避免在 money、payout、claims、legit/testimonials、Privacy、About、Contact、404 和短 Hub 页面投放广告；优先只在完整玩法、新手、撤离、排错与装备攻略上投放。`ads.txt` 必须等真实 publisher ID 后再生成。
+
+## 2026-10-17 GA4 驱动的导航优化
+
+- 根据 GA4 年初至今报表（2026-01-01 至 2026-10-17）：436 active users、20 returning users、平均参与时长 19 秒、key events 为 0；Organic Search 平均参与时长 35 秒，高于 Direct 的 9 秒。首页有 326 次 views、71.4% bounce；Free 页 32 次 views、71.0% bounce；Claims 页 28 次 views、66.7% bounce；Legit 页 27 次 views、72.0% bounce。该数据只用于优化导航和测量，不作为内容事实或收益证据。
+- 首页 hero 现在优先引导 Getting Started 和 Free guide，保留官方 Download 入口；新增 Quick answers 四个入口，直接连接新手、免费/付费、Claims/Skill Check 与 Extraction。
+- Free、Legit、Claims 三个高意图页面新增下一步 callout，加强同主题内链，但未新增 SEO URL、未制造薄页，也未改变提现、收益和 Early Access 的风险边界。
+- `script.js` 新增只读 GA4 事件：`internal_article_click`、`official_download_click`、`official_support_click`、`official_discord_click`、`contact_issue_click`；其他外链归为 `outbound_link_click`。只发送页面路径、页面标题、链接文本、目标 URL/域名，不发送凭证、账户信息或表单内容。README 已记录事件用途、UTM 建议和 key-event 设置边界；GA4 后台开关未在本轮自动修改。
+- 资源版本统一到 `20261017a`。验证通过：`python3 scripts/audit_site.py`（34 HTML、32 indexable、0 errors、0 warnings）、`node --check script.js`、`xmllint --noout sitemap.xml`、`git diff --check`；授权重试的本地 HTTP 审计为 sitemap 32/32 返回 200。Frontend-design skill 仅用于保持既有黑底、金色、白字 Wiki 体系和响应式卡片结构，不新增未经授权的官方素材。

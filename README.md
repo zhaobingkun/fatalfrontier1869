@@ -43,6 +43,12 @@ When the local server is running on port 4173:
 python3 scripts/audit_local_http.py
 ```
 
+## Analytics measurement
+
+The static site keeps GA4 measurement focused on useful navigation. `script.js` records `internal_article_click`, `official_download_click`, `official_support_click`, `official_discord_click` and `contact_issue_click`; outbound links that do not match those routes use `outbound_link_click`. No credentials, account details or form contents are sent.
+
+After deployment, mark only `official_download_click`, `official_support_click` and `contact_issue_click` as key events if those actions match the site's current goals. Review the first 28 days of event data before adding more key events. Social or community links should use UTM parameters such as `utm_source=discord`, `utm_medium=referral` and a stable `utm_campaign` so they are not misclassified as Direct.
+
 ## Deployment
 
 This is a no-build static site. Publish the repository root, configure `404.html` as the custom not-found page, force HTTPS and connect `fatalfrontier1869.wiki`.

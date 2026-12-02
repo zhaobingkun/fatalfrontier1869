@@ -317,3 +317,12 @@
 - Free、Legit、Claims 三个高意图页面新增下一步 callout，加强同主题内链，但未新增 SEO URL、未制造薄页，也未改变提现、收益和 Early Access 的风险边界。
 - `script.js` 新增只读 GA4 事件：`internal_article_click`、`official_download_click`、`official_support_click`、`official_discord_click`、`contact_issue_click`；其他外链归为 `outbound_link_click`。只发送页面路径、页面标题、链接文本、目标 URL/域名，不发送凭证、账户信息或表单内容。README 已记录事件用途、UTM 建议和 key-event 设置边界；GA4 后台开关未在本轮自动修改。
 - 资源版本统一到 `20261017a`。验证通过：`python3 scripts/audit_site.py`（34 HTML、32 indexable、0 errors、0 warnings）、`node --check script.js`、`xmllint --noout sitemap.xml`、`git diff --check`；授权重试的本地 HTTP 审计为 sitemap 32/32 返回 200。Frontend-design skill 仅用于保持既有黑底、金色、白字 Wiki 体系和响应式卡片结构，不新增未经授权的官方素材。
+
+## 2026-12-02 官方条款、礼包与模式更新
+
+- 复核官方 Terms、FAQ、Support、Community、Events、Download 与 Pioneers。Terms 当前标注 2026-11-27 生效；现有 U.S. PayPal、$5 最低提现、可能 5 个或更多工作日、$250 月度替代路由等支付规则仍在。
+- 新条款明确：连续 90 天未登录可被视为 dormant，Paydirt 保留关闭休眠账号的权利，账号关闭会没收虚拟货币和虚拟资源；玩家还必须使用最新受支持客户端，持续使用过期客户端可能触发限制、调查或账号处理。提现页、Legit 页、Launcher 排错页与 Updates 已加入事实边界和实用提醒。
+- 官方 FAQ 当前新手礼包已由旧记录的 `$65 / 72-hour Pass / 80 Claims / 1,500 Greenbacks` 改为 `$45 / 7-day Pass / 80 Claims / 500 Greenbacks`。Free、How to Make Money 与 Greenbacks 页面已同步，继续强调促销价值不是可提现现金且必须以 Game Lobby 为准。
+- FAQ 当前明确四种模式：Tutorial、Open Range、Fortitude（Account Level 5+）与 Pioneer’s Wake（Account Level 10+）；Gameplay 页移除已过期的 Story Mode 未确认表述，并补充后两种模式的门槛和死亡/撤离边界。
+- 不新建薄页面；更新集中于现有 Payout、Cost/Free、How to Make Money、Greenbacks、Gameplay、Launcher、Legit 与 Updates 页面，结构化数据 `dateModified` 和 sitemap lastmod 同步为 2026-12-02。
+- 新增幂等脚本 `scripts/update_december_official_sources.py`，使用精确替换和断言；连续运行两次不会重复插入内容或目录项。

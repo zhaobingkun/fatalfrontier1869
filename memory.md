@@ -326,3 +326,10 @@
 - FAQ 当前明确四种模式：Tutorial、Open Range、Fortitude（Account Level 5+）与 Pioneer’s Wake（Account Level 10+）；Gameplay 页移除已过期的 Story Mode 未确认表述，并补充后两种模式的门槛和死亡/撤离边界。
 - 不新建薄页面；更新集中于现有 Payout、Cost/Free、How to Make Money、Greenbacks、Gameplay、Launcher、Legit 与 Updates 页面，结构化数据 `dateModified` 和 sitemap lastmod 同步为 2026-12-02。
 - 新增幂等脚本 `scripts/update_december_official_sources.py`，使用精确替换和断言；连续运行两次不会重复插入内容或目录项。
+
+## 2026-12-03 官方 FAQ 冲突与 Discord 邀请修正
+
+- 今日复核官方 Community、FAQ、Terms、Support、Download、Events、Reviews 与 Pioneers；Terms 仍为 2026-11-27 生效，Events 仍显示 $45 新人礼包与已结束的 October Gold Draw，没有新的补丁公告。
+- 官方 Community 当前公开 Discord 邀请已从旧记录 `https://discord.gg/SpQ62ksxS` 更换为 `https://discord.com/invite/qA4gpWAA7Z`。Updates 与 Launcher 排错页同步使用当前官方地址；历史记录保留旧链接以说明变更。
+- 官方 FAQ 对 Pioneer’s Wake 门槛自相矛盾：模式说明段写 Account Level 5+，Game Lobby 段写 Level 10+。Gameplay 可见表格、FAQ JSON-LD 与 Updates 不再选定其中一个数字，而是明确标记冲突并要求以当前 Game Lobby 为准。
+- Gameplay、Launcher 与 Updates 的 `dateModified` 和 sitemap lastmod 更新为 2026-12-03；新增幂等脚本 `scripts/update_december_3_source_corrections.py`，连续运行两次无重复修改。
